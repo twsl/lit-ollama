@@ -179,7 +179,7 @@ class ollamaSpec(LitSpec):  # noqa: N801
     def batch(self, inputs) -> list[Any]:
         return list(inputs)
 
-    def unbatch(self, output) -> Generator[Any, Any, None]:
+    def unbatch(self, output) -> Generator[Any, Any]:
         yield output
 
     def _encode_response(self, output: str | dict[str, str] | list[dict[str, str]] | Any) -> dict[str, Any]:
@@ -617,7 +617,7 @@ class ollamaSpec(LitSpec):  # noqa: N801
         self, request: Request, response: Response, data: CreateRequest, background_tasks: BackgroundTasks
     ) -> StreamingResponse:
 
-        def encode_response(stream: Generator) -> Generator[str, None, None]:
+        def encode_response(stream: Generator) -> Generator[str]:
             for output in stream:
                 yield f"{json.dumps(output.serialize())}\n"
 

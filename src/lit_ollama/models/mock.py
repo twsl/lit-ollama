@@ -101,12 +101,12 @@ class MockLLM(LLM):
         top_p: float = 1.0,
         return_as_token_ids: bool = False,
         stream: bool = False,
-    ) -> str | torch.Tensor | Generator[str, None, None]:  # ty:ignore[invalid-method-override]
+    ) -> str | torch.Tensor | Generator[str]:  # ty:ignore[invalid-method-override]
         result = ["Hello, ", "World!"]
         print("MockLLM.generate called")
         if stream:
             # Don't use yield directly in the method, which made the entire function a generator, even when stream=False
-            def generator() -> Generator[str, Any, None]:
+            def generator() -> Generator[str, Any]:
                 for r in result:
                     time.sleep(2)
                     yield r
@@ -119,7 +119,7 @@ class MockLLM(LLM):
     @torch.inference_mode()
     def benchmark(
         self, num_iterations: int = 1, **kwargs
-    ) -> tuple[str | torch.Tensor | Generator[str, None, None], dict[str, Any]]:
+    ) -> tuple[str | torch.Tensor | Generator[str], dict[str, Any]]:
         benchmark_dict: dict[str, Any] = {}
         t0 = time.perf_counter()
         outputs = self.generate(**kwargs)
