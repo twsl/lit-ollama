@@ -41,7 +41,7 @@ def _wait_for_server(url: str, timeout: float = 30.0, interval: float = 0.5) -> 
 
 
 @pytest.fixture(scope="session")
-def server_url() -> Generator[str, None, None]:
+def server_url() -> Generator[str]:
     """Start the mock server in-process and yield its base URL."""
     port = _free_port()
     url = f"http://127.0.0.1:{port}"
